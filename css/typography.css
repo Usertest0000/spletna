@@ -1,0 +1,361 @@
+/* ======================================
+   TYPOGRAPHY SYSTEM
+   BRUTALIST / CYBERPUNK STYLE
+====================================== */
+
+
+
+/* --------------------------------------
+   GLOBAL TEXT RULES
+-------------------------------------- */
+
+
+body {
+
+    text-rendering: optimizeLegibility;
+
+    -webkit-font-smoothing: antialiased;
+
+}
+
+
+
+
+/* --------------------------------------
+   HEADINGS
+-------------------------------------- */
+
+
+h1,
+h2,
+h3 {
+
+    text-transform: uppercase;
+
+    font-weight: 900;
+
+}
+
+
+
+h1 {
+
+    font-family: "Inter", sans-serif;
+
+}
+
+
+
+h2 {
+
+    font-family: "Inter", sans-serif;
+
+}
+
+
+
+h3 {
+
+    font-family: "Inter", sans-serif;
+
+}
+
+
+
+
+
+/* --------------------------------------
+   TECHNICAL TEXT
+-------------------------------------- */
+
+
+.hero-meta,
+.number,
+.scroll,
+footer,
+nav {
+
+    font-family: "Space Mono", monospace;
+
+    text-transform: uppercase;
+
+}
+
+
+
+
+
+/* --------------------------------------
+   LETTER EXPERIMENTS
+-------------------------------------- */
+
+
+.hero h1 {
+
+    transform: scaleY(1.1);
+
+}
+
+
+
+.statement h2 {
+
+    transform: scaleX(0.95);
+
+}
+
+
+
+
+
+/* --------------------------------------
+   INDUSTRIAL LABEL STYLE
+-------------------------------------- */
+
+
+.hero-meta span {
+
+    position: relative;
+
+    padding-left: 20px;
+
+}
+
+
+
+.hero-meta span::before {
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:50%;
+
+    width:8px;
+
+    height:8px;
+
+    background:black;
+
+    transform:translateY(-50%);
+
+}
+
+
+
+
+
+/* --------------------------------------
+   BRUTALIST LINKS
+-------------------------------------- */
+
+
+nav a {
+
+    position:relative;
+
+}
+
+
+
+nav a::after {
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:0%;
+
+    height:2px;
+
+    background:white;
+
+    transition:.3s ease;
+
+}
+
+
+
+nav a:hover::after {
+
+    width:100%;
+
+}
+
+
+
+
+
+/* --------------------------------------
+   SYSTEM NUMBERS
+-------------------------------------- */
+
+
+.number {
+
+    display:inline-block;
+
+    border:2px solid black;
+
+    padding:8px 12px;
+
+    font-size:12px;
+
+}
+
+
+
+
+
+/* --------------------------------------
+   TEXT BLOCKS
+-------------------------------------- */
+
+
+.box p {
+
+    font-size:14px;
+
+    letter-spacing:1px;
+
+}
+
+
+
+
+
+/* --------------------------------------
+   SELECTION EFFECT
+-------------------------------------- */
+
+
+::selection {
+
+    background:#111;
+
+    color:#ecebe7;
+
+}
+
+
+
+
+
+/* --------------------------------------
+   LARGE DISPLAY TEXT
+-------------------------------------- */
+
+
+.statement h2,
+.marquee-track {
+
+    font-style:normal;
+
+    word-spacing:-15px;
+
+}
+
+
+
+
+
+/* --------------------------------------
+   CYBERPUNK TERMINAL FEEL
+-------------------------------------- */
+
+
+.logo {
+
+    font-family:"Space Mono", monospace;
+
+    position:relative;
+
+}
+
+
+
+.logo::after {
+
+    content:"_";
+
+    animation:cursorBlink 1s infinite;
+
+}
+
+
+
+
+
+@keyframes cursorBlink {
+
+    0%,50% {
+
+        opacity:1;
+
+    }
+
+
+    51%,100% {
+
+        opacity:0;
+
+    }
+
+}
+
+
+
+
+
+/* --------------------------------------
+   DECORATIVE TEXT MARKS
+-------------------------------------- */
+
+
+.hero::before {
+
+    content:"SYSTEM_001";
+
+    position:absolute;
+
+    right:40px;
+
+    top:120px;
+
+    font-family:"Space Mono", monospace;
+
+    font-size:12px;
+
+    writing-mode:vertical-rl;
+
+    opacity:.5;
+
+}
+
+
+
+@media(max-width:800px){
+
+
+.hero::before {
+
+    display:none;
+
+}
+
+
+
+.statement h2 {
+
+    word-spacing:-5px;
+
+}
+
+
+}

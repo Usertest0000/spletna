@@ -1,0 +1,487 @@
+/* ======================================
+   CYBERPUNK GLITCH ANIMATIONS
+====================================== */
+
+
+
+/* --------------------------------------
+   MAIN GLITCH TITLE
+-------------------------------------- */
+
+
+.glitch {
+
+    position:relative;
+
+    display:inline-block;
+
+    color:#111;
+
+    animation: glitch-skew 4s infinite linear alternate-reverse;
+
+}
+
+
+
+.glitch::before,
+.glitch::after {
+
+    content:attr(data-text);
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:#ecebe7;
+
+    overflow:hidden;
+
+}
+
+
+
+.glitch::before {
+
+    left:3px;
+
+    text-shadow:
+    -3px 0 #00ffff;
+
+    clip-path:polygon(
+        0 0,
+        100% 0,
+        100% 35%,
+        0 35%
+    );
+
+    animation: glitch-top 2.5s infinite linear alternate-reverse;
+
+}
+
+
+
+.glitch::after {
+
+    left:-3px;
+
+    text-shadow:
+    3px 0 #ff0055;
+
+    clip-path:polygon(
+        0 65%,
+        100% 65%,
+        100% 100%,
+        0 100%
+    );
+
+    animation: glitch-bottom 2s infinite linear alternate-reverse;
+
+}
+
+
+
+
+
+/* --------------------------------------
+   GLITCH MOVEMENTS
+-------------------------------------- */
+
+
+@keyframes glitch-top {
+
+
+0% {
+
+    transform:translate(0);
+
+}
+
+
+20% {
+
+    transform:translate(-5px,-2px);
+
+}
+
+
+40% {
+
+    transform:translate(4px,1px);
+
+}
+
+
+60% {
+
+    transform:translate(-3px,0);
+
+}
+
+
+80% {
+
+    transform:translate(2px,-1px);
+
+}
+
+
+100% {
+
+    transform:translate(0);
+
+}
+
+
+}
+
+
+
+
+
+@keyframes glitch-bottom {
+
+
+0% {
+
+    transform:translate(0);
+
+}
+
+
+25% {
+
+    transform:translate(5px,2px);
+
+}
+
+
+50% {
+
+    transform:translate(-4px,1px);
+
+}
+
+
+75% {
+
+    transform:translate(3px,-2px);
+
+}
+
+
+100% {
+
+    transform:translate(0);
+
+}
+
+
+}
+
+
+
+
+
+@keyframes glitch-skew {
+
+
+0% {
+
+    transform:skew(0deg);
+
+}
+
+
+20% {
+
+    transform:skew(0deg);
+
+}
+
+
+21% {
+
+    transform:skew(3deg);
+
+}
+
+
+22% {
+
+    transform:skew(0deg);
+
+}
+
+
+60% {
+
+    transform:skew(0deg);
+
+}
+
+
+61% {
+
+    transform:skew(-2deg);
+
+}
+
+
+62% {
+
+    transform:skew(0deg);
+
+}
+
+
+}
+
+
+
+
+
+/* --------------------------------------
+   SCANLINE EFFECT
+-------------------------------------- */
+
+
+body::after {
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+
+    repeating-linear-gradient(
+
+        0deg,
+
+        rgba(0,0,0,.03),
+
+        rgba(0,0,0,.03) 1px,
+
+        transparent 1px,
+
+        transparent 4px
+
+    );
+
+    opacity:.25;
+
+    z-index:20;
+
+}
+
+
+
+
+
+/* --------------------------------------
+   MARQUEE MOVEMENT
+-------------------------------------- */
+
+
+.marquee-track {
+
+    display:inline-block;
+
+    animation:
+
+    marquee 18s linear infinite;
+
+}
+
+
+
+@keyframes marquee {
+
+
+from {
+
+    transform:translateX(0);
+
+}
+
+
+to {
+
+    transform:translateX(-50%);
+
+}
+
+
+}
+
+
+
+
+
+/* --------------------------------------
+   BOX HOVER DISTORTION
+-------------------------------------- */
+
+
+.box {
+
+    transition:.3s ease;
+
+}
+
+
+
+.box:hover {
+
+    background:#111;
+
+    color:#ecebe7;
+
+    transform:
+
+    translate(-5px,-5px);
+
+    box-shadow:
+
+    8px 8px 0 #111;
+
+}
+
+
+
+.box:hover .number {
+
+    border-color:#ecebe7;
+
+}
+
+
+
+
+
+/* --------------------------------------
+   DIGITAL FLICKER
+-------------------------------------- */
+
+
+.logo {
+
+    animation:flicker 5s infinite;
+
+}
+
+
+
+@keyframes flicker {
+
+
+0%,95%,100% {
+
+    opacity:1;
+
+}
+
+
+96% {
+
+    opacity:.4;
+
+}
+
+
+97% {
+
+    opacity:1;
+
+}
+
+
+98% {
+
+    opacity:.7;
+
+}
+
+
+}
+
+
+
+
+
+/* --------------------------------------
+   PAGE LOAD
+-------------------------------------- */
+
+
+.hero,
+.statement,
+.grid-section,
+.marquee,
+footer {
+
+    animation:
+
+    fadeIn 1s ease forwards;
+
+}
+
+
+
+@keyframes fadeIn {
+
+
+from {
+
+    opacity:0;
+
+    transform:
+    translateY(20px);
+
+}
+
+
+
+to {
+
+    opacity:1;
+
+    transform:
+    translateY(0);
+
+}
+
+
+}
+
+
+
+
+
+/* --------------------------------------
+   REDUCED MOTION ACCESSIBILITY
+-------------------------------------- */
+
+
+@media(prefers-reduced-motion:reduce){
+
+
+* {
+
+    animation:none!important;
+
+    transition:none!important;
+
+}
+
+
+}
